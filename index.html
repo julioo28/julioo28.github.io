@@ -135,24 +135,26 @@ h2 { font-size: clamp(1.8rem, 4vw, 2.4rem); letter-spacing: -.025em; margin: 8px
 .phone .actions span { width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; background: #fff; box-shadow: 0 4px 10px rgba(0,0,0,.12); font-size: .9rem; }
 
 /* mini maquette de Forgeron (affichée tant qu'il n'y a pas de vidéo) */
-.m-forge { background: radial-gradient(circle at 50% 30%, #ff6a3d 0%, #d93a12 55%, #5c1806 100%); }
+.m-forge { background: radial-gradient(circle at 75% 15%, #b38cff 0%, #7a3ff0 45%, #2a0f66 100%); }
 .forge {
-  width: min(330px, 86%); border-radius: 14px; background: #120d0b; color: #f6efe9; padding: 12px;
-  box-shadow: 0 30px 60px rgba(0,0,0,.5); font-size: .68rem; line-height: 1.3;
+  width: min(330px, 86%); border-radius: 22px; background: rgba(28,28,30,.62); color: #f5f5f7; padding: 12px;
+  -webkit-backdrop-filter: blur(18px) saturate(180%); backdrop-filter: blur(18px) saturate(180%);
+  border: 1px solid rgba(255,255,255,.16); box-shadow: inset 0 1px 0 rgba(255,255,255,.18), 0 30px 60px rgba(0,0,0,.45);
+  font: .68rem/1.3 -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", sans-serif;
 }
-.forge-top { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; }
-.forge-top b { font-size: .95rem; margin-right: auto; }
-.forge-top span { color: #b3a69f; padding: 2px 6px; border-radius: 5px; }
-.forge-top span.on { background: #ff4a1c; color: #120d0b; font-weight: 700; }
+.forge-top { display: flex; align-items: center; gap: 4px; margin-bottom: 10px; }
+.forge-top b { font-size: .95rem; margin-right: auto; letter-spacing: -.02em; }
+.forge-top span { color: #c7c7cc; padding: 3px 8px; border-radius: 99px; }
+.forge-top span.on { background: #bf5af2; color: #120a1c; font-weight: 700; }
 .forge-cols { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
-.forge-col { background: #1d1613; border-radius: 8px; padding: 6px; display: grid; gap: 5px; align-content: start; min-height: 96px; }
-.forge-col i { font-style: normal; font-weight: 700; }
-.forge-col i.hot { color: #ff4a1c; }
-.fc { background: #120d0b; border-radius: 6px; padding: 5px 6px; }
-.fc.hot { box-shadow: inset 3px 0 0 #ff4a1c; animation: glow 2.4s ease-in-out infinite; }
-.fc.done { color: #b3a69f; text-decoration: line-through; }
-.forge-git { margin-top: 8px; color: #ff8a66; font-weight: 600; }
-@keyframes glow { 50% { background: #2a1a14; } }
+.forge-col { background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.1); border-radius: 12px; padding: 6px; display: grid; gap: 5px; align-content: start; min-height: 96px; }
+.forge-col i { font-style: normal; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; font-size: .58rem; color: #98989d; }
+.forge-col i.hot { color: #d08cff; }
+.fc { background: #1c1c1e; border-radius: 8px; padding: 5px 6px; }
+.fc.hot { box-shadow: inset 3px 0 0 #bf5af2; animation: glow 2.4s ease-in-out infinite; }
+.fc.done { color: #98989d; text-decoration: line-through; }
+.forge-git { margin-top: 8px; color: #d08cff; font-weight: 600; }
+@keyframes glow { 50% { background: #2c1f3d; } }
 .cta .btn[aria-disabled="true"] { cursor: default; opacity: .75; }
 
 .info { padding: 30px 30px 32px; display: flex; flex-direction: column; }
@@ -326,7 +328,7 @@ footer { color: var(--muted); font-size: .85rem; text-align: center; padding: 40
                 <div class="forge-col"><i class="hot">En cours</i><div class="fc hot">Spawn mobile</div></div>
                 <div class="forge-col"><i>Fait</i><div class="fc done">Musée</div><div class="fc done">Raretés</div></div>
               </div>
-              <div class="forge-git">main · 2 commits à pousser</div>
+              <div class="forge-git">● Synchronisé · iPhone, PC fixe, portable</div>
             </div>
           </div>
         </div>
@@ -335,13 +337,13 @@ footer { color: var(--muted); font-size: .85rem; text-align: center; padding: 40
           <h3>Forgeron 🔨</h3>
           <p>L'atelier qui réunit tout mon travail de création Roblox : mes jeux, mes assets, mes tâches et mes idées. Les mêmes données sur mon PC fixe, mon portable et mon téléphone.</p>
           <ul>
-            <li>Une seule base de code : appli web sur téléphone, appli de bureau sur PC</li>
-            <li>Base de données temps réel partagée entre tous mes appareils</li>
-            <li>Sur PC : lecture de l'état Git et des projets Rojo de chaque jeu</li>
+            <li>Appli web installable sur l'iPhone (PWA), interface façon Liquid Glass</li>
+            <li>Base de données temps réel partagée entre tous mes appareils, sécurisée ligne par ligne</li>
+            <li>Fonctionne hors ligne : les modifications partent au retour du réseau</li>
             <li>Idées dictées à la voix, puis transformées en tâches</li>
             <li>À venir : stats de rétention Roblox analysées par l'IA, export Blender → Roblox en un clic</li>
           </ul>
-          <div class="tags"><span>Svelte 5</span><span>TypeScript</span><span>Vite</span><span>Git</span><span>Rojo</span><span>API Claude</span></div>
+          <div class="tags"><span>Svelte 5</span><span>TypeScript</span><span>Supabase</span><span>PWA</span><span>Cloudflare</span><span>Vite</span></div>
           <div class="cta">
             <span class="btn" aria-disabled="true">Code privé · démo sur demande</span>
           </div>
