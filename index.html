@@ -134,6 +134,27 @@ h2 { font-size: clamp(1.8rem, 4vw, 2.4rem); letter-spacing: -.025em; margin: 8px
 .phone .actions { position: absolute; bottom: 12px; left: 0; right: 0; display: flex; justify-content: center; gap: 18px; }
 .phone .actions span { width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; background: #fff; box-shadow: 0 4px 10px rgba(0,0,0,.12); font-size: .9rem; }
 
+/* mini maquette de Forgeron (affichée tant qu'il n'y a pas de vidéo) */
+.m-forge { background: radial-gradient(circle at 50% 30%, #ff6a3d 0%, #d93a12 55%, #5c1806 100%); }
+.forge {
+  width: min(330px, 86%); border-radius: 14px; background: #120d0b; color: #f6efe9; padding: 12px;
+  box-shadow: 0 30px 60px rgba(0,0,0,.5); font-size: .68rem; line-height: 1.3;
+}
+.forge-top { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; }
+.forge-top b { font-size: .95rem; margin-right: auto; }
+.forge-top span { color: #b3a69f; padding: 2px 6px; border-radius: 5px; }
+.forge-top span.on { background: #ff4a1c; color: #120d0b; font-weight: 700; }
+.forge-cols { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+.forge-col { background: #1d1613; border-radius: 8px; padding: 6px; display: grid; gap: 5px; align-content: start; min-height: 96px; }
+.forge-col i { font-style: normal; font-weight: 700; }
+.forge-col i.hot { color: #ff4a1c; }
+.fc { background: #120d0b; border-radius: 6px; padding: 5px 6px; }
+.fc.hot { box-shadow: inset 3px 0 0 #ff4a1c; animation: glow 2.4s ease-in-out infinite; }
+.fc.done { color: #b3a69f; text-decoration: line-through; }
+.forge-git { margin-top: 8px; color: #ff8a66; font-weight: 600; }
+@keyframes glow { 50% { background: #2a1a14; } }
+.cta .btn[aria-disabled="true"] { cursor: default; opacity: .75; }
+
 .info { padding: 30px 30px 32px; display: flex; flex-direction: column; }
 .info .kind { font-size: .8rem; color: var(--muted); }
 .info h3 { font-size: 1.6rem; letter-spacing: -.02em; margin: 4px 0 10px; }
@@ -167,7 +188,7 @@ footer { color: var(--muted); font-size: .85rem; text-align: center; padding: 40
 .reveal.in { opacity: 1; transform: none; }
 @media (prefers-reduced-motion: reduce) {
   .reveal { opacity: 1; transform: none; transition: none; }
-  .card.top, .media .poster img { animation: none; }
+  .card.top, .media .poster img, .fc.hot { animation: none; }
 }
 </style>
 </head>
@@ -288,6 +309,41 @@ footer { color: var(--muted); font-size: .85rem; text-align: center; padding: 40
           <div class="tags"><span>Luau</span><span>Roblox Studio</span><span>Game design</span><span>Économie virtuelle</span></div>
           <div class="cta">
             <a class="btn primary" href="https://www.roblox.com/share?code=12df656afa7b4e46836485a484e69440&amp;type=ExperienceDetails" target="_blank" rel="noopener">Jouer ▶</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- PROJET 4 : Forgeron -->
+      <article class="project reveal">
+        <div class="media m-forge">
+          <!-- Dépose ta vidéo dans videos/forgeron.mp4 : elle remplacera la maquette automatiquement -->
+          <video src="videos/forgeron.mp4" autoplay muted loop playsinline preload="metadata" hidden></video>
+          <div class="poster">
+            <div class="forge" aria-hidden="true">
+              <div class="forge-top"><b>Forgeron</b><span>Accueil</span><span class="on">Tâches</span><span>Assets</span></div>
+              <div class="forge-cols">
+                <div class="forge-col"><i>À faire</i><div class="fc">Pass VIP</div><div class="fc">Leaderboard</div></div>
+                <div class="forge-col"><i class="hot">En cours</i><div class="fc hot">Spawn mobile</div></div>
+                <div class="forge-col"><i>Fait</i><div class="fc done">Musée</div><div class="fc done">Raretés</div></div>
+              </div>
+              <div class="forge-git">main · 2 commits à pousser</div>
+            </div>
+          </div>
+        </div>
+        <div class="info">
+          <span class="kind">Application · outil de création · en cours</span>
+          <h3>Forgeron 🔨</h3>
+          <p>L'atelier qui réunit tout mon travail de création Roblox : mes jeux, mes assets, mes tâches et mes idées. Les mêmes données sur mon PC fixe, mon portable et mon téléphone.</p>
+          <ul>
+            <li>Une seule base de code : appli web sur téléphone, appli de bureau sur PC</li>
+            <li>Base de données temps réel partagée entre tous mes appareils</li>
+            <li>Sur PC : lecture de l'état Git et des projets Rojo de chaque jeu</li>
+            <li>Idées dictées à la voix, puis transformées en tâches</li>
+            <li>À venir : stats de rétention Roblox analysées par l'IA, export Blender → Roblox en un clic</li>
+          </ul>
+          <div class="tags"><span>Svelte 5</span><span>TypeScript</span><span>Vite</span><span>Git</span><span>Rojo</span><span>API Claude</span></div>
+          <div class="cta">
+            <span class="btn" aria-disabled="true">Code privé · démo sur demande</span>
           </div>
         </div>
       </article>
