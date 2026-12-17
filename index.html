@@ -1,196 +1,262 @@
 <!doctype html>
-<html lang="fr">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Jules — Développeur web, IA & jeux</title>
-<meta name="description" content="Portfolio de Jules : applications web avec IA, jeux Roblox, outils Python.">
-<meta property="og:title" content="Jules — Portfolio">
-<meta property="og:description" content="Applications web avec IA, jeux Roblox, outils Python.">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚡</text></svg>">
+<title>Jules Morello · Roblox Game Designer, AI-native</title>
+<meta name="description" content="Jules Morello designs and ships Roblox games with an AI-native workflow: core loops, economies, progression and fast playable prototypes.">
+<meta property="og:title" content="Jules Morello · Roblox Game Designer, AI-native">
+<meta property="og:description" content="Published Roblox games, designed by me and built with AI. Core loops, economies, progression.">
+<meta property="og:image" content="https://julioo28.github.io/images/throw-a-magnet.webp">
+<meta name="theme-color" content="#0a0b10">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🧲</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
-/* ============================================================
-   PERSONNALISATION RAPIDE : change ces couleurs pour tout le site
-   ============================================================ */
-:root {
-  --bg: #0b0d12;
-  --surface: #141821;
-  --surface-2: #1b2030;
-  --border: #262c3d;
-  --text: #eef1f7;
-  --muted: #98a1b5;
-  --accent: #7c5cff;      /* couleur principale */
-  --accent-2: #22d3a6;    /* couleur secondaire */
-  --radius: 18px;
+:root{
+  --bg:#0a0b10; --bg-2:#0f1118; --surface:#13161f; --surface-2:#1a1e2a; --border:#252a39; --border-2:#323950;
+  --text:#f1f3f9; --muted:#9aa3b8; --dim:#6b7489;
+  --red:#ff4d5e; --blue:#5cc8ff; --gold:#ffc94d; --green:#3ee08f; --violet:#9b7bff;
+  --radius:20px; --display:"Space Grotesk",Inter,system-ui,sans-serif;
 }
-* { box-sizing: border-box; margin: 0; padding: 0; }
-html { scroll-behavior: smooth; }
-body {
-  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  background: var(--bg); color: var(--text); line-height: 1.6;
-  -webkit-font-smoothing: antialiased;
-}
-a { color: inherit; text-decoration: none; }
-.wrap { max-width: 1040px; margin: 0 auto; padding: 0 22px; }
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--text);line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+img{max-width:100%;display:block}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+::selection{background:var(--red);color:#fff}
 
-/* ---------- Navigation ---------- */
-nav {
-  position: sticky; top: 0; z-index: 10;
-  backdrop-filter: blur(14px); background: rgba(11, 13, 18, .72);
-  border-bottom: 1px solid var(--border);
-}
-nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 60px; }
-.logo { font-weight: 800; letter-spacing: -.02em; font-size: 1.1rem; }
-.logo span { color: var(--accent); }
-nav ul { display: flex; gap: 22px; list-style: none; font-size: .92rem; color: var(--muted); }
-nav ul a:hover { color: var(--text); }
-@media (max-width: 560px) { nav ul { display: none; } }
+/* ---------- Nav ---------- */
+nav{position:sticky;top:0;z-index:20;backdrop-filter:blur(16px) saturate(160%);background:rgba(10,11,16,.72);border-bottom:1px solid var(--border)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+.logo{font-family:var(--display);font-weight:700;font-size:1.15rem;letter-spacing:-.02em;display:flex;align-items:center;gap:10px}
+.logo b{display:grid;place-items:center;width:32px;height:32px;border-radius:10px;background:linear-gradient(135deg,var(--red),#c0263a);font-size:.95rem}
+nav ul{display:flex;gap:26px;list-style:none;font-size:.92rem;color:var(--muted)}
+nav ul a:hover{color:var(--text)}
+nav .btn{padding:9px 16px;font-size:.88rem}
+@media(max-width:760px){nav ul{display:none}}
 
-/* ---------- En-tête ---------- */
-.hero { padding: 96px 0 72px; position: relative; overflow: hidden; }
-.hero::before {
-  content: ""; position: absolute; inset: -40% -10% auto auto; width: 620px; height: 620px;
-  background: radial-gradient(circle, rgba(124, 92, 255, .28), transparent 65%);
-  pointer-events: none;
-}
-.badge {
-  display: inline-flex; align-items: center; gap: 8px; font-size: .85rem; color: var(--muted);
-  border: 1px solid var(--border); border-radius: 999px; padding: 6px 14px; background: var(--surface);
-}
-.badge i { width: 8px; height: 8px; border-radius: 50%; background: var(--accent-2); box-shadow: 0 0 10px var(--accent-2); }
-.hero h1 { font-size: clamp(2.4rem, 7vw, 4.2rem); line-height: 1.05; letter-spacing: -.035em; margin: 22px 0 18px; font-weight: 800; }
-.hero h1 .grad {
-  background: linear-gradient(90deg, var(--accent), var(--accent-2));
-  -webkit-background-clip: text; background-clip: text; color: transparent;
-}
-.hero p { font-size: 1.15rem; color: var(--muted); max-width: 620px; }
-.cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
-.btn {
-  display: inline-flex; align-items: center; gap: 9px; padding: 12px 20px; border-radius: 12px;
-  font-weight: 600; font-size: .95rem; transition: transform .15s, background .15s, border-color .15s;
-  border: 1px solid var(--border); background: var(--surface);
-}
-.btn:hover { transform: translateY(-2px); border-color: #3a4260; }
-.btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
-.btn.primary:hover { background: #6a48ff; }
-.btn svg { width: 18px; height: 18px; }
+/* ---------- Buttons ---------- */
+.btn{display:inline-flex;align-items:center;gap:9px;padding:13px 22px;border-radius:12px;font-weight:600;font-size:.95rem;border:1px solid var(--border-2);background:var(--surface);transition:transform .15s,background .15s,border-color .15s,box-shadow .15s;white-space:nowrap}
+.btn:hover{transform:translateY(-2px);border-color:#46507040;background:var(--surface-2)}
+.btn.primary{background:var(--red);border-color:var(--red);color:#fff;box-shadow:0 10px 30px -10px rgba(255,77,94,.7)}
+.btn.primary:hover{background:#ff3349}
+.btn svg{width:18px;height:18px}
+.btn[aria-disabled="true"]{cursor:default;opacity:.7}
+.btn[aria-disabled="true"]:hover{transform:none}
+
+/* ---------- Hero ---------- */
+.hero{position:relative;padding:92px 0 80px;overflow:hidden}
+.hero::before{content:"";position:absolute;width:760px;height:760px;right:-220px;top:-260px;background:radial-gradient(circle,rgba(255,77,94,.22),transparent 62%);pointer-events:none}
+.hero::after{content:"";position:absolute;width:620px;height:620px;left:-260px;bottom:-320px;background:radial-gradient(circle,rgba(92,200,255,.14),transparent 62%);pointer-events:none}
+.hero .wrap{position:relative;display:grid;grid-template-columns:1.15fr .85fr;gap:56px;align-items:center}
+@media(max-width:900px){.hero .wrap{grid-template-columns:1fr}.hero-art{max-width:520px}}
+.badge{display:inline-flex;align-items:center;gap:9px;font-size:.85rem;color:var(--muted);border:1px solid var(--border-2);border-radius:999px;padding:7px 15px;background:rgba(19,22,31,.7)}
+.badge i{width:8px;height:8px;border-radius:50%;background:var(--green);box-shadow:0 0 0 4px rgba(62,224,143,.15),0 0 12px var(--green);animation:pulse 2s infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 7px rgba(62,224,143,0),0 0 12px var(--green)}}
+.hero h1{font-family:var(--display);font-size:clamp(2.6rem,6.4vw,4.6rem);line-height:1.02;letter-spacing:-.04em;margin:24px 0 22px;font-weight:700}
+.hero h1 .grad{background:linear-gradient(95deg,var(--red) 0%,var(--gold) 55%,var(--blue) 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero .lead{font-size:1.16rem;color:var(--muted);max-width:590px}
+.hero .lead strong{color:var(--text);font-weight:600}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+.facts{display:grid;grid-template-columns:repeat(4,auto);justify-content:start;gap:28px;margin-top:40px;padding-top:28px;border-top:1px solid var(--border)}
+.facts div{font-size:.85rem;color:var(--muted)}
+.facts b{display:block;font-family:var(--display);font-size:1.55rem;color:var(--text);letter-spacing:-.02em;line-height:1.2}
+.hero-art{position:relative}
+.hero-art .frame{position:relative;border-radius:24px;overflow:hidden;border:1px solid var(--border-2);box-shadow:0 40px 80px -30px rgba(0,0,0,.8),0 0 0 8px rgba(255,255,255,.02);transform:rotate(1.5deg)}
+.hero-art .frame img{width:100%;aspect-ratio:16/9;object-fit:cover}
+.hero-art .chip{position:absolute;display:flex;align-items:center;gap:10px;background:rgba(19,22,31,.88);backdrop-filter:blur(10px);border:1px solid var(--border-2);border-radius:14px;padding:10px 14px;font-size:.82rem;box-shadow:0 20px 40px -14px rgba(0,0,0,.7)}
+.hero-art .chip img{width:34px;height:34px}
+.hero-art .chip b{display:block;font-size:.88rem}
+.hero-art .chip span{color:var(--muted)}
+.hero-art .c1{left:-22px;bottom:-26px;animation:float 5s ease-in-out infinite}
+.hero-art .c2{right:-14px;top:-22px;animation:float 5s ease-in-out -2.5s infinite}
+@keyframes float{50%{transform:translateY(-8px)}}
+@media(max-width:620px){.facts{grid-template-columns:repeat(2,auto)}}
+@media(max-width:560px){.hero-art .c1{left:8px}.hero-art .c2{right:8px}}
+
+/* ---------- Marquee ---------- */
+.marquee{border-block:1px solid var(--border);background:var(--bg-2);overflow:hidden;white-space:nowrap;padding:16px 0;color:var(--dim);font-family:var(--display);font-weight:600;letter-spacing:.02em}
+.marquee .track{display:inline-flex;gap:44px;animation:scroll 38s linear infinite;padding-left:44px}
+.marquee span::after{content:"✦";margin-left:44px;color:var(--red)}
+@keyframes scroll{to{transform:translateX(-50%)}}
 
 /* ---------- Sections ---------- */
-section { padding: 72px 0; }
-.label { color: var(--accent-2); font-weight: 700; font-size: .8rem; letter-spacing: .14em; text-transform: uppercase; }
-h2 { font-size: clamp(1.8rem, 4vw, 2.4rem); letter-spacing: -.025em; margin: 8px 0 36px; }
+section{padding:96px 0}
+.label{display:inline-flex;align-items:center;gap:10px;color:var(--red);font-weight:700;font-size:.78rem;letter-spacing:.16em;text-transform:uppercase}
+.label::before{content:"";width:22px;height:2px;background:currentColor;border-radius:2px}
+h2{font-family:var(--display);font-size:clamp(2rem,4.2vw,2.9rem);letter-spacing:-.035em;line-height:1.08;margin:12px 0 16px;font-weight:700}
+.sub{color:var(--muted);max-width:640px;font-size:1.05rem;margin-bottom:48px}
 
-/* ---------- Projets ---------- */
-.projects { display: grid; gap: 28px; }
-.project {
-  display: grid; grid-template-columns: 1.1fr 1fr; background: var(--surface);
-  border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden;
-}
-.project:nth-child(even) .media { order: 2; }
-@media (max-width: 820px) {
-  .project { grid-template-columns: 1fr; }
-  .project:nth-child(even) .media { order: 0; }
-}
-.media { position: relative; aspect-ratio: 16 / 10; overflow: hidden; display: grid; place-items: center; }
-.media video, .media > img.shot { width: 100%; height: 100%; object-fit: cover; display: block; }
-.media .poster { display: grid; place-items: center; width: 100%; height: 100%; }
-.media .poster img { width: 46%; max-width: 230px; filter: drop-shadow(0 18px 30px rgba(0,0,0,.5)); animation: float 4s ease-in-out infinite; }
-@keyframes float { 50% { transform: translateY(-10px) rotate(-3deg); } }
-.media .hint {
-  position: absolute; bottom: 12px; left: 12px; font-size: .75rem; color: rgba(255,255,255,.75);
-  background: rgba(0,0,0,.45); padding: 4px 10px; border-radius: 999px;
-}
-/* image de projet : entière, centrée, avec un fond flouté de la même image */
-.media.shot-box { aspect-ratio: auto; min-height: 100%; background: #000; }
-.media.shot-box::before {
-  content: ""; position: absolute; inset: -30px; background: var(--img) center / cover;
-  filter: blur(28px) brightness(.55); transform: scale(1.1);
-}
-.media.shot-box > img.shot, .media.shot-box > video { position: relative; height: auto; object-fit: contain; }
-@media (max-width: 820px) { .media.shot-box { aspect-ratio: 16 / 9; } .media.shot-box > img.shot { height: 100%; object-fit: cover; } }
-.m-game { background: radial-gradient(circle at 50% 35%, #f2a65a 0%, #c4572e 45%, #5a2416 100%); }
-.m-swipe { background: radial-gradient(circle at 50% 30%, #3b2f7a 0%, #1a1640 60%, #0f0d24 100%); }
+/* ---------- Featured game ---------- */
+.feature{background:var(--surface);border:1px solid var(--border);border-radius:28px;overflow:hidden}
+.feature-media{position:relative;aspect-ratio:16/9;overflow:hidden;background:#000}
+.feature-media img,.feature-media video{width:100%;height:100%;object-fit:cover}
+.feature-media::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 45%,rgba(19,22,31,.95) 100%);pointer-events:none}
+.feature-media .over{position:absolute;left:36px;right:36px;bottom:28px;z-index:1;display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap}
+.feature-media h3{font-family:var(--display);font-size:clamp(2rem,4.6vw,3.2rem);letter-spacing:-.035em;line-height:1}
+.pill{display:inline-flex;align-items:center;gap:7px;font-size:.78rem;font-weight:600;padding:5px 11px;border-radius:999px;background:rgba(62,224,143,.14);color:var(--green);border:1px solid rgba(62,224,143,.3);margin-bottom:12px}
+.pill i{width:6px;height:6px;border-radius:50%;background:currentColor}
+@media(max-width:640px){.feature-media{aspect-ratio:auto;background:var(--surface)}.feature-media img,.feature-media video{aspect-ratio:16/9;height:auto}.feature-media::after{display:none}.feature-media .over{position:static;padding:20px 22px 0}}
+.feature-body{display:grid;grid-template-columns:1.1fr .9fr;gap:44px;padding:40px 36px 40px}
+@media(max-width:900px){.feature-body{grid-template-columns:1fr;padding:28px 22px}}
+.feature-body p.pitch{font-size:1.12rem;color:#d4d9e6}
+h4{font-family:var(--display);font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;color:var(--dim);margin:30px 0 14px;font-weight:600}
 
-/* mini maquette de swipe (affichée tant qu'il n'y a pas de vidéo SwipeJob) */
-.phone {
-  width: 190px; height: 300px; border-radius: 28px; border: 6px solid #0a0a14; background: #f5f3ff;
-  position: relative; box-shadow: 0 30px 60px rgba(0,0,0,.5); overflow: hidden;
-}
-.card {
-  position: absolute; inset: 22px 14px 58px; border-radius: 16px; background: #fff; padding: 14px;
-  box-shadow: 0 8px 20px rgba(40, 20, 120, .18); color: #1a1640; font-size: .72rem; line-height: 1.35;
-}
-.card b { display: block; font-size: .85rem; margin-bottom: 2px; }
-.card .score { display: inline-block; margin: 8px 0; background: #e5fbf4; color: #0b8f6b; font-weight: 700; padding: 2px 8px; border-radius: 99px; }
-.card .chips span { display: inline-block; background: #efeaff; color: #5b3fe0; border-radius: 6px; padding: 1px 6px; margin: 2px 2px 0 0; font-size: .64rem; }
-.card.back { transform: scale(.94) translateY(8px); opacity: .6; }
-.card.top { animation: swipe 3.2s ease-in-out infinite; }
-@keyframes swipe {
-  0%, 30% { transform: none; }
-  55% { transform: translateX(120%) rotate(18deg); opacity: 0; }
-  56% { transform: translateX(0) scale(.94) translateY(8px); opacity: 0; }
-  75%, 100% { transform: none; opacity: 1; }
-}
-.phone .actions { position: absolute; bottom: 12px; left: 0; right: 0; display: flex; justify-content: center; gap: 18px; }
-.phone .actions span { width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; background: #fff; box-shadow: 0 4px 10px rgba(0,0,0,.12); font-size: .9rem; }
+/* core loop */
+.loop{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;position:relative}
+@media(max-width:560px){.loop{grid-template-columns:repeat(2,1fr)}}
+.step{background:var(--surface-2);border:1px solid var(--border);border-radius:16px;padding:16px 14px;position:relative}
+.step .n{font-family:var(--display);font-size:.75rem;color:var(--dim)}
+.step .e{font-size:1.5rem;margin:4px 0 6px}
+.step b{display:block;font-size:.92rem}
+.step span{font-size:.8rem;color:var(--muted);line-height:1.4;display:block;margin-top:2px}
+.loop-back{margin-top:10px;font-size:.82rem;color:var(--muted);display:flex;align-items:center;gap:8px}
+.loop-back i{font-style:normal;color:var(--gold)}
 
-/* mini maquette de Forgeron (affichée tant qu'il n'y a pas de vidéo) */
-.m-forge { background: radial-gradient(circle at 75% 15%, #b38cff 0%, #7a3ff0 45%, #2a0f66 100%); }
-.forge {
-  width: min(330px, 86%); border-radius: 22px; background: rgba(28,28,30,.62); color: #f5f5f7; padding: 12px;
-  -webkit-backdrop-filter: blur(18px) saturate(180%); backdrop-filter: blur(18px) saturate(180%);
-  border: 1px solid rgba(255,255,255,.16); box-shadow: inset 0 1px 0 rgba(255,255,255,.18), 0 30px 60px rgba(0,0,0,.45);
-  font: .68rem/1.3 -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", sans-serif;
-}
-.forge-top { display: flex; align-items: center; gap: 4px; margin-bottom: 10px; }
-.forge-top b { font-size: .95rem; margin-right: auto; letter-spacing: -.02em; }
-.forge-top span { color: #c7c7cc; padding: 3px 8px; border-radius: 99px; }
-.forge-top span.on { background: #bf5af2; color: #120a1c; font-weight: 700; }
-.forge-cols { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
-.forge-col { background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.1); border-radius: 12px; padding: 6px; display: grid; gap: 5px; align-content: start; min-height: 96px; }
-.forge-col i { font-style: normal; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; font-size: .58rem; color: #98989d; }
-.forge-col i.hot { color: #d08cff; }
-.fc { background: #1c1c1e; border-radius: 8px; padding: 5px 6px; }
-.fc.hot { box-shadow: inset 3px 0 0 #bf5af2; animation: glow 2.4s ease-in-out infinite; }
-.fc.done { color: #98989d; text-decoration: line-through; }
-.forge-git { margin-top: 8px; color: #d08cff; font-weight: 600; }
-@keyframes glow { 50% { background: #2c1f3d; } }
-.cta .btn[aria-disabled="true"] { cursor: default; opacity: .75; }
+/* rarity */
+.rarity{display:grid;grid-template-columns:repeat(9,1fr);gap:6px;align-items:end;height:92px}
+.rarity div{border-radius:8px 8px 4px 4px;position:relative;animation:grow 1.2s cubic-bezier(.2,.8,.2,1) both}
+.rarity div:nth-child(1){height:22%;background:#8a93a8}
+.rarity div:nth-child(2){height:31%;background:#5fd38d}
+.rarity div:nth-child(3){height:40%;background:#4fb6ff}
+.rarity div:nth-child(4){height:49%;background:#7b7bff}
+.rarity div:nth-child(5){height:58%;background:#b56bff}
+.rarity div:nth-child(6){height:67%;background:#ff6bd5}
+.rarity div:nth-child(7){height:76%;background:#ff7a45}
+.rarity div:nth-child(8){height:88%;background:#ffc94d}
+.rarity div:nth-child(9){height:100%;background:linear-gradient(180deg,#fff,#ffc94d 40%,#ff4d5e);box-shadow:0 0 22px rgba(255,201,77,.6)}
+@keyframes grow{from{transform:scaleY(0);transform-origin:bottom}}
+.rarity-legend{display:flex;justify-content:space-between;font-size:.76rem;color:var(--dim);margin-top:8px}
 
-.info { padding: 30px 30px 32px; display: flex; flex-direction: column; }
-.info .kind { font-size: .8rem; color: var(--muted); }
-.info h3 { font-size: 1.6rem; letter-spacing: -.02em; margin: 4px 0 10px; }
-.info p { color: var(--muted); }
-.info ul { margin: 16px 0 0 0; list-style: none; display: grid; gap: 8px; font-size: .93rem; }
-.info li { padding-left: 22px; position: relative; }
-.info li::before { content: "→"; position: absolute; left: 0; color: var(--accent-2); }
-.tags { display: flex; flex-wrap: wrap; gap: 7px; margin: 20px 0 24px; }
-.tags span { font-size: .78rem; padding: 4px 10px; border-radius: 8px; background: var(--surface-2); border: 1px solid var(--border); color: #c9cfdd; }
-.info .cta { margin-top: auto; }
-.info .btn { padding: 10px 16px; font-size: .9rem; }
+.checks{list-style:none;display:grid;gap:12px}
+.checks li{display:grid;grid-template-columns:28px 1fr;gap:10px;font-size:.95rem;color:#cfd5e2}
+.checks li::before{content:"✓";display:grid;place-items:center;width:24px;height:24px;border-radius:8px;background:rgba(255,77,94,.13);color:var(--red);font-weight:700;font-size:.8rem;margin-top:1px}
+.checks li b{color:var(--text);font-weight:600}
+.assets{display:flex;gap:12px;margin-top:8px}
+.assets figure{flex:1;background:radial-gradient(circle at 50% 40%,#232a3d,#141822);border:1px solid var(--border);border-radius:16px;padding:12px;text-align:center}
+.assets img{width:100%;max-width:120px;margin:0 auto;filter:drop-shadow(0 12px 18px rgba(0,0,0,.5));transition:transform .3s}
+.assets figure:hover img{transform:rotate(-6deg) scale(1.06)}
+.assets figcaption{font-size:.75rem;color:var(--muted);margin-top:6px}
+.tags{display:flex;flex-wrap:wrap;gap:7px;margin-top:26px}
+.tags span{font-size:.78rem;padding:5px 11px;border-radius:8px;background:var(--surface-2);border:1px solid var(--border);color:#c9cfdd}
+.feature .cta{margin-top:28px}
 
-/* ---------- Compétences ---------- */
-.skills { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 18px; }
-.skill { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 24px; }
-.skill .ico { font-size: 1.6rem; }
-.skill h3 { font-size: 1.05rem; margin: 10px 0 8px; }
-.skill p { color: var(--muted); font-size: .92rem; }
+/* ---------- Project grid ---------- */
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:24px;margin-top:24px}
+@media(max-width:860px){.grid{grid-template-columns:1fr}}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;display:flex;flex-direction:column;transition:border-color .2s,transform .2s}
+.card:hover{border-color:var(--border-2);transform:translateY(-3px)}
+.card .media{position:relative;aspect-ratio:16/9;overflow:hidden;background:#000;display:grid;place-items:center}
+.card .media > img,.card .media video{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.card:hover .media > img{transform:scale(1.04)}
+.card .body{padding:26px 26px 28px;display:flex;flex-direction:column;flex:1}
+.kind{font-size:.8rem;color:var(--muted);display:flex;align-items:center;gap:8px}
+.kind i{font-style:normal;width:6px;height:6px;border-radius:50%;background:var(--green)}
+.kind.wip i{background:var(--gold)}
+.card h3{font-family:var(--display);font-size:1.6rem;letter-spacing:-.03em;margin:6px 0 10px}
+.card p{color:var(--muted);font-size:.96rem}
+.card ul{list-style:none;margin-top:16px;display:grid;gap:8px;font-size:.9rem;color:#cfd5e2}
+.card li{padding-left:20px;position:relative}
+.card li::before{content:"→";position:absolute;left:0;color:var(--red)}
+.card .tags{margin-top:20px}
+.card .cta{margin-top:auto;padding-top:24px}
+.card .btn{padding:10px 16px;font-size:.88rem}
+.card.wide{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr}
+.card.wide .media{aspect-ratio:auto;min-height:100%}
+@media(max-width:860px){.card.wide{grid-template-columns:1fr}.card.wide .media{aspect-ratio:16/10}}
+
+/* forge mockup */
+.card .media.m-forge{background:radial-gradient(circle at 75% 15%,#b38cff 0%,#7a3ff0 45%,#2a0f66 100%);padding:28px}
+.forge{width:min(360px,100%);border-radius:22px;background:rgba(28,28,30,.62);color:#f5f5f7;padding:13px;-webkit-backdrop-filter:blur(18px) saturate(180%);backdrop-filter:blur(18px) saturate(180%);border:1px solid rgba(255,255,255,.16);box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 30px 60px rgba(0,0,0,.45);font:.7rem/1.3 -apple-system,BlinkMacSystemFont,Inter,"Segoe UI",sans-serif}
+.forge-top{display:flex;align-items:center;gap:4px;margin-bottom:10px}
+.forge-top b{font-size:.98rem;margin-right:auto;letter-spacing:-.02em}
+.forge-top span{color:#c7c7cc;padding:3px 8px;border-radius:99px}
+.forge-top span.on{background:#bf5af2;color:#120a1c;font-weight:700}
+.forge-cols{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.forge-col{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.1);border-radius:12px;padding:6px;display:grid;gap:5px;align-content:start;min-height:100px}
+.forge-col i{font-style:normal;font-weight:700;text-transform:uppercase;letter-spacing:.05em;font-size:.58rem;color:#98989d}
+.forge-col i.hot{color:#d08cff}
+.fc{background:#1c1c1e;border-radius:8px;padding:5px 6px}
+.fc.hot{box-shadow:inset 3px 0 0 #bf5af2;animation:glow 2.4s ease-in-out infinite}
+.fc.done{color:#98989d;text-decoration:line-through}
+.forge-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:8px}
+.forge-stats div{background:rgba(255,255,255,.06);border-radius:10px;padding:6px;text-align:center;color:#c7c7cc}
+.forge-stats b{display:block;color:#fff;font-size:.8rem}
+.forge-git{margin-top:8px;color:#d08cff;font-weight:600}
+@keyframes glow{50%{background:#2c1f3d}}
+
+/* swipe mockup */
+.card .media.m-swipe{background:radial-gradient(circle at 50% 30%,#3b2f7a 0%,#1a1640 60%,#0f0d24 100%)}
+.phone{width:170px;height:270px;border-radius:26px;border:6px solid #0a0a14;background:#f5f3ff;position:relative;box-shadow:0 30px 60px rgba(0,0,0,.5);overflow:hidden}
+.jc{position:absolute;inset:20px 12px 54px;border-radius:14px;background:#fff;padding:12px;box-shadow:0 8px 20px rgba(40,20,120,.18);color:#1a1640;font-size:.68rem;line-height:1.35}
+.jc b{display:block;font-size:.8rem;margin-bottom:2px}
+.jc .score{display:inline-block;margin:8px 0;background:#e5fbf4;color:#0b8f6b;font-weight:700;padding:2px 8px;border-radius:99px}
+.jc.back{transform:scale(.94) translateY(8px);opacity:.6}
+.jc.top{animation:swipe 3.2s ease-in-out infinite}
+@keyframes swipe{0%,30%{transform:none}55%{transform:translateX(120%) rotate(18deg);opacity:0}56%{transform:translateX(0) scale(.94) translateY(8px);opacity:0}75%,100%{transform:none;opacity:1}}
+.phone .actions{position:absolute;bottom:11px;left:0;right:0;display:flex;justify-content:center;gap:18px}
+.phone .actions span{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:#fff;box-shadow:0 4px 10px rgba(0,0,0,.12);font-size:.85rem}
+
+/* ---------- Workflow ---------- */
+.flow{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;counter-reset:f}
+@media(max-width:900px){.flow{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:520px){.flow{grid-template-columns:1fr}}
+.flow div{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:26px 22px;position:relative;overflow:hidden}
+.flow div::before{counter-increment:f;content:"0" counter(f);position:absolute;right:16px;top:8px;font-family:var(--display);font-size:3.4rem;font-weight:700;color:rgba(255,255,255,.04)}
+.flow .who{display:inline-block;font-size:.72rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:3px 9px;border-radius:6px;margin-bottom:14px}
+.who.me{background:rgba(255,77,94,.14);color:var(--red)}
+.who.ai{background:rgba(92,200,255,.14);color:var(--blue)}
+.who.both{background:rgba(255,201,77,.14);color:var(--gold)}
+.flow h3{font-family:var(--display);font-size:1.2rem;letter-spacing:-.02em;margin-bottom:8px}
+.flow p{color:var(--muted);font-size:.92rem}
+.honest{margin-top:22px;display:flex;gap:16px;align-items:flex-start;background:linear-gradient(135deg,rgba(92,200,255,.08),rgba(255,77,94,.06));border:1px solid var(--border-2);border-radius:var(--radius);padding:22px 24px}
+.honest .ico{font-size:1.6rem;line-height:1}
+.honest p{color:#cfd5e2;font-size:.97rem}
+.honest b{color:var(--text)}
+
+/* ---------- Skills ---------- */
+.skills{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+@media(max-width:900px){.skills{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.skills{grid-template-columns:1fr}}
+.skill{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:24px}
+.skill .ico{font-size:1.5rem;width:46px;height:46px;display:grid;place-items:center;border-radius:12px;background:var(--surface-2);border:1px solid var(--border)}
+.skill h3{font-family:var(--display);font-size:1.12rem;margin:14px 0 6px;letter-spacing:-.015em}
+.skill p{color:var(--muted);font-size:.92rem}
+
+/* ---------- About ---------- */
+.about{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:start}
+@media(max-width:860px){.about{grid-template-columns:1fr}}
+.about .text p{color:#cfd5e2;margin-bottom:14px;font-size:1.02rem}
+.about .text p b{color:var(--text)}
+.timeline{list-style:none;display:grid;gap:12px}
+.timeline li{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:16px 18px;display:grid;grid-template-columns:42px 1fr;gap:12px;align-items:center}
+.timeline .e{font-size:1.35rem;width:42px;height:42px;display:grid;place-items:center;border-radius:12px;background:var(--surface-2)}
+.timeline b{display:block;font-size:.95rem}
+.timeline span{font-size:.85rem;color:var(--muted)}
+.roles{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.roles span{font-size:.85rem;font-weight:600;padding:7px 13px;border-radius:999px;border:1px solid var(--border-2);background:var(--surface)}
+.roles span.hot{border-color:rgba(255,77,94,.5);background:rgba(255,77,94,.1);color:#ffb3bb}
 
 /* ---------- Contact ---------- */
-.contact {
-  text-align: center; background: linear-gradient(135deg, rgba(124,92,255,.16), rgba(34,211,166,.10));
-  border: 1px solid var(--border); border-radius: 24px; padding: 56px 24px;
-}
-.contact p { color: var(--muted); max-width: 520px; margin: 0 auto; }
-.contact .cta { justify-content: center; }
-footer { color: var(--muted); font-size: .85rem; text-align: center; padding: 40px 0 50px; }
+.contact{position:relative;text-align:center;border:1px solid var(--border-2);border-radius:28px;padding:72px 24px;overflow:hidden;background:var(--surface)}
+.contact::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 20% 0%,rgba(255,77,94,.22),transparent 50%),radial-gradient(circle at 80% 100%,rgba(92,200,255,.16),transparent 50%);pointer-events:none}
+.contact > *{position:relative}
+.contact h2{font-size:clamp(2.2rem,5vw,3.4rem)}
+.contact p{color:var(--muted);max-width:540px;margin:0 auto}
+.contact .cta{justify-content:center}
+.contact .meta{margin-top:28px;font-size:.88rem;color:var(--dim)}
+footer{color:var(--dim);font-size:.85rem;text-align:center;padding:40px 0 54px}
 
-/* apparition au défilement */
-.reveal { opacity: 0; transform: translateY(24px); transition: opacity .7s, transform .7s; }
-.reveal.in { opacity: 1; transform: none; }
-@media (prefers-reduced-motion: reduce) {
-  .reveal { opacity: 1; transform: none; transition: none; }
-  .card.top, .media .poster img, .fc.hot { animation: none; }
+/* ---------- Reveal ---------- */
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .8s cubic-bezier(.2,.8,.2,1),transform .8s cubic-bezier(.2,.8,.2,1)}
+.reveal.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .reveal{opacity:1;transform:none;transition:none}
+  *,*::before,*::after{animation:none!important}
 }
 </style>
 </head>
@@ -198,203 +264,238 @@ footer { color: var(--muted); font-size: .85rem; text-align: center; padding: 40
 
 <nav>
   <div class="wrap">
-    <a href="#" class="logo">Jules<span>.</span></a>
+    <a href="#top" class="logo"><b>🧲</b>Jules Morello</a>
     <ul>
-      <li><a href="#projets">Projets</a></li>
-      <li><a href="#competences">Compétences</a></li>
-      <li><a href="#contact">Contact</a></li>
+      <li><a href="#games">Games</a></li>
+      <li><a href="#workflow">How I work</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#about">About</a></li>
     </ul>
+    <a class="btn primary" href="#contact">Get in touch</a>
   </div>
 </nav>
 
-<header class="hero">
+<header class="hero" id="top">
   <div class="wrap">
-    <span class="badge"><i></i> Ouvert aux opportunités</span>
-    <h1>Salut, moi c'est Jules.<br><span class="grad">Je construis des produits qui donnent envie de revenir.</span></h1>
-    <p>Développeur autodidacte. Je crée des applications web connectées à l'IA et à des API, et des jeux pensés autour de l'engagement : progression, récompenses, économie de jeu.</p>
-    <div class="cta">
-      <a class="btn primary" href="#projets">Voir mes projets</a>
-      <a class="btn" href="https://github.com/Julioo28" target="_blank" rel="noopener">
-        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.7-.3-5.5-1.3-5.5-6 0-1.2.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.3 4.7 18.3 5 18.3 5c.7 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.1 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .5Z"/></svg>
-        GitHub
-      </a>
-      <a class="btn" href="#contact">Me contacter</a>
+    <div>
+      <span class="badge"><i></i> Available now · open to relocation</span>
+      <h1>I design Roblox games<br><span class="grad">people want to come back to.</span></h1>
+      <p class="lead">I'm Jules, a <strong>Roblox game designer with an AI-native workflow</strong>. I come up with the core loop, the economy and the progression, then I direct AI to build it, and I test and iterate until it's fun, published and playable.</p>
+      <div class="cta">
+        <a class="btn primary" href="#games">See my games</a>
+        <a class="btn" href="https://www.roblox.com/share?code=69db46705a4c4041b4a22091e1008621&amp;type=ExperienceDetails" target="_blank" rel="noopener">▶ Play Throw a Magnet</a>
+      </div>
+      <div class="facts">
+        <div><b>2</b>published Roblox games</div>
+        <div><b>1,000+</b>3D models generated</div>
+        <div><b>9</b>rarity tiers designed</div>
+        <div><b>FR · EN · ES</b>languages</div>
+      </div>
+    </div>
+    <div class="hero-art reveal">
+      <div class="frame"><img src="images/throw-a-magnet.webp" alt="Throw a Magnet thumbnail: from day 1 to day 100"></div>
+      <div class="chip c1"><img src="images/Shop_Magnet.png" alt=""><div><b>Throw a Magnet</b><span>Live on Roblox</span></div></div>
+      <div class="chip c2"><img src="images/Shop_Museum.png" alt=""><div><b>Museum</b><span>passive income</span></div></div>
     </div>
   </div>
 </header>
 
+<div class="marquee" aria-hidden="true">
+  <div class="track">
+    <span>Core loops</span><span>Virtual economies</span><span>Progression &amp; rarities</span><span>Retention</span><span>Rapid AI prototyping</span><span>Roblox Studio</span><span>Blender pipelines</span><span>Playtesting</span>
+    <span>Core loops</span><span>Virtual economies</span><span>Progression &amp; rarities</span><span>Retention</span><span>Rapid AI prototyping</span><span>Roblox Studio</span><span>Blender pipelines</span><span>Playtesting</span>
+  </div>
+</div>
+
 <main class="wrap">
 
-  <!-- ===================== PROJETS ===================== -->
-  <section id="projets">
-    <span class="label">Projets</span>
-    <h2>Ce que j'ai construit</h2>
+  <!-- ===================== GAMES ===================== -->
+  <section id="games">
+    <span class="label">Featured game</span>
+    <h2>Throw it. Pull it up. Get rich.</h2>
+    <p class="sub">My flagship Roblox game: a collection game built around one satisfying action and a loop that keeps players chasing the next rarity.</p>
 
-    <div class="projects">
-
-      <!-- PROJET 1 : Throw a Magnet -->
-      <article class="project reveal">
-        <div class="media shot-box" style="--img:url(images/throw-a-magnet.webp)">
-          <!-- Dépose ta vidéo dans videos/throw-a-magnet.mp4 : elle remplacera l'image automatiquement -->
-          <video src="videos/throw-a-magnet.mp4" autoplay muted loop playsinline preload="metadata" hidden></video>
-          <img class="shot poster" src="images/throw-a-magnet.webp" alt="Miniature du jeu Throw a Magnet : du jour 1 au jour 100">
+    <article class="feature reveal">
+      <div class="feature-media">
+        <video src="videos/throw-a-magnet.mp4" autoplay muted loop playsinline preload="metadata" hidden></video>
+        <img class="poster" src="images/throw-a-magnet.webp" alt="Throw a Magnet, Roblox game">
+        <div class="over">
+          <div><span class="pill"><i></i> Published &amp; playable</span><h3>Throw a Magnet 🧲</h3></div>
+          <a class="btn primary" href="https://www.roblox.com/share?code=69db46705a4c4041b4a22091e1008621&amp;type=ExperienceDetails" target="_blank" rel="noopener">▶ Play on Roblox</a>
         </div>
-        <div class="info">
-          <span class="kind">Jeu Roblox · publié et jouable</span>
-          <h3>Throw a Magnet 🧲</h3>
-          <p>Un jeu de collection dans un Grand Canyon voxel. On lance un aimant, on remonte des reliques plus ou moins rares, puis on les vend ou on les expose dans son musée pour gagner un revenu passif.</p>
-          <ul>
-            <li>Économie et boucle d'engagement : progression, 9 raretés, revenu passif</li>
-            <li>Serveur qui fait autorité (anti-triche) et sauvegarde fiable</li>
-            <li>Plus de 1 000 modèles 3D générés automatiquement en Python dans Blender</li>
-            <li>Décor procédural optimisé et animations qui donnent envie de rejouer</li>
+      </div>
+      <div class="feature-body">
+        <div>
+          <p class="pitch">Throw your magnet into a voxel Grand Canyon, pull up relics of different rarities, then sell them or show them off in your own museum to earn passive income.</p>
+
+          <h4>Core loop</h4>
+          <div class="loop">
+            <div class="step"><span class="n">01</span><div class="e">🧲</div><b>Throw</b><span>Cast the magnet into the canyon</span></div>
+            <div class="step"><span class="n">02</span><div class="e">💎</div><b>Pull up</b><span>Reel in a relic, rarity is rolled</span></div>
+            <div class="step"><span class="n">03</span><div class="e">🏛️</div><b>Sell or display</b><span>Cash now or museum income</span></div>
+            <div class="step"><span class="n">04</span><div class="e">⬆️</div><b>Progress</b><span>Level up, chase rarer relics</span></div>
+          </div>
+          <div class="loop-back"><i>↻</i> …and the loop starts again, a little stronger each time.</div>
+
+          <h4>9 rarity tiers</h4>
+          <div class="rarity" aria-label="Nine rarity tiers, from common to the rarest">
+            <div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div>
+          </div>
+          <div class="rarity-legend"><span>Common</span><span>Ultra rare</span></div>
+        </div>
+
+        <div>
+          <h4 style="margin-top:0">Design &amp; production highlights</h4>
+          <ul class="checks">
+            <li><span><b>Engagement-first economy:</b> progression, 9 rarities, sell-or-display choice and passive income</span></li>
+            <li><span><b>Server-authoritative</b> logic (anti-cheat) and reliable data saving</span></li>
+            <li><span><b>1,000+ 3D models</b> generated automatically with Python in Blender</span></li>
+            <li><span><b>Optimised procedural scenery</b> and animations that make you want one more throw</span></li>
           </ul>
-          <div class="tags"><span>Luau</span><span>Roblox Studio</span><span>Python</span><span>Blender</span><span>Open Cloud API</span></div>
+          <h4>In-game assets</h4>
+          <div class="assets">
+            <figure><img src="images/Shop_Magnet.png" alt="Voxel magnet shop icon"><figcaption>Magnet shop</figcaption></figure>
+            <figure><img src="images/Shop_Museum.png" alt="Museum shop icon"><figcaption>Museum</figcaption></figure>
+          </div>
+          <div class="tags"><span>Game design</span><span>Roblox Studio</span><span>Luau (AI-assisted)</span><span>Blender + Python</span><span>Open Cloud API</span></div>
           <div class="cta">
-            <a class="btn primary" href="https://github.com/Julioo28/ThrowARelic" target="_blank" rel="noopener">Voir le code</a>
-            <a class="btn" href="https://www.roblox.com/share?code=69db46705a4c4041b4a22091e1008621&amp;type=ExperienceDetails" target="_blank" rel="noopener">Jouer ▶</a>
+            <a class="btn" href="https://github.com/Julioo28/ThrowARelic" target="_blank" rel="noopener">View the code</a>
           </div>
         </div>
-      </article>
+      </div>
+    </article>
 
-      <!-- PROJET 2 : SwipeJob -->
-      <article class="project reveal">
-        <div class="media m-swipe">
-          <!-- Dépose ta vidéo dans videos/swipejob.mp4 : elle remplacera la maquette automatiquement -->
-          <video src="videos/swipejob.mp4" autoplay muted loop playsinline preload="metadata" hidden></video>
-          <div class="poster">
-            <div class="phone" aria-hidden="true">
-              <div class="card back"><b>Assistant(e) commercial(e)</b>Atelier Pivoine · Lyon</div>
-              <div class="card top">
-                <b>Développeur web junior</b>Nuage Vert · Paris · CDI
-                <div class="score">Correspondance 86 %</div>
-                <div>Équipe de 6 devs, React / Node.js, mise en prod plusieurs fois par semaine.</div>
-                <div class="chips"><span>JavaScript</span><span>React</span><span>Git</span></div>
-              </div>
-              <div class="actions"><span>✕</span><span>💜</span></div>
-            </div>
-          </div>
-        </div>
-        <div class="info">
-          <span class="kind">Application web · IA</span>
-          <h3>SwipeJob 💼</h3>
-          <p>Chercher un job comme on swipe sur une appli de rencontre. Un swipe à droite, et l'IA adapte le CV, écrit la lettre et l'envoie au bon contact.</p>
-          <ul>
-            <li>Offres réelles via les API Adzuna et France Travail (OAuth2)</li>
-            <li>Score de correspondance par IA, CV et lettre générés sans rien inventer</li>
-            <li>Envoi e-mail automatique avec garde-fous : délai d'annulation, plafond, relance</li>
-            <li>Utilisable sur téléphone par QR code, accès protégé par code</li>
-          </ul>
-          <div class="tags"><span>Python</span><span>Claude Code</span><span>Blender (Python)</span><span>SQLite</span><span>JavaScript</span><span>API REST</span></div>
-          <div class="cta">
-            <a class="btn primary" href="https://github.com/Julioo28/SwipeJob" target="_blank" rel="noopener">Voir le code</a>
-          </div>
-        </div>
-      </article>
-
-      <!-- PROJET 3 : Supermarket Tycoon -->
-      <article class="project reveal">
-        <div class="media shot-box" style="--img:url(images/supermarket-tycoon.webp)">
-          <!-- Dépose ta vidéo dans videos/supermarket-tycoon.mp4 : elle remplacera l'image automatiquement -->
+    <div class="grid">
+      <!-- Supermarket Tycoon -->
+      <article class="card reveal">
+        <div class="media">
           <video src="videos/supermarket-tycoon.mp4" autoplay muted loop playsinline preload="metadata" hidden></video>
-          <img class="shot poster" src="images/supermarket-tycoon.webp" alt="Supermarket Tycoon, jeu Roblox">
+          <img class="poster" src="images/supermarket-tycoon.webp" alt="Supermarket Tycoon, Roblox game">
         </div>
-        <div class="info">
-          <span class="kind">Jeu Roblox · publié et jouable</span>
+        <div class="body">
+          <span class="kind"><i></i> Roblox game · published</span>
           <h3>Supermarket Tycoon 🛒</h3>
-          <p>Un tycoon où l'on construit le plus grand supermarché de Roblox : on agrandit son magasin, on remplit les rayons, on encaisse les clients et on réinvestit pour grandir.</p>
+          <p>Build the biggest supermarket on Roblox: expand your store, stock the shelves, serve customers and reinvest to grow.</p>
           <ul>
-            <li>Jeu en ligne, publié sur Roblox</li>
-            <li>Économie de gestion : revenus, investissements, expansion du magasin</li>
-            <li>Boucle de progression pensée pour la rétention des joueurs</li>
+            <li>Management economy: income, investments, store expansion</li>
+            <li>Progression loop designed for player retention</li>
+            <li>Live online, published on Roblox</li>
           </ul>
-          <div class="tags"><span>Luau</span><span>Roblox Studio</span><span>Game design</span><span>Économie virtuelle</span></div>
+          <div class="tags"><span>Game design</span><span>Tycoon economy</span><span>Roblox Studio</span></div>
           <div class="cta">
-            <a class="btn primary" href="https://www.roblox.com/share?code=12df656afa7b4e46836485a484e69440&amp;type=ExperienceDetails" target="_blank" rel="noopener">Jouer ▶</a>
+            <a class="btn primary" href="https://www.roblox.com/share?code=12df656afa7b4e46836485a484e69440&amp;type=ExperienceDetails" target="_blank" rel="noopener">▶ Play</a>
           </div>
         </div>
       </article>
 
-      <!-- PROJET 4 : Forgeron -->
-      <article class="project reveal">
+      <!-- Forgeron -->
+      <article class="card reveal">
         <div class="media m-forge">
-          <!-- Dépose ta vidéo dans videos/forgeron.mp4 : elle remplacera la maquette automatiquement -->
           <video src="videos/forgeron.mp4" autoplay muted loop playsinline preload="metadata" hidden></video>
-          <div class="poster">
-            <div class="forge" aria-hidden="true">
-              <div class="forge-top"><b>Forgeron</b><span>Accueil</span><span class="on">Tâches</span><span>Assets</span></div>
-              <div class="forge-cols">
-                <div class="forge-col"><i>À faire</i><div class="fc">Pass VIP</div><div class="fc">Leaderboard</div></div>
-                <div class="forge-col"><i class="hot">En cours</i><div class="fc hot">Spawn mobile</div></div>
-                <div class="forge-col"><i>Fait</i><div class="fc done">Musée</div><div class="fc done">Raretés</div></div>
-              </div>
-              <div class="forge-git">● Synchronisé · iPhone, PC fixe, portable</div>
+          <div class="poster forge" aria-hidden="true">
+            <div class="forge-top"><b>Forgeron</b><span>Home</span><span class="on">Tasks</span><span>Assets</span></div>
+            <div class="forge-cols">
+              <div class="forge-col"><i>To do</i><div class="fc">VIP pass</div><div class="fc">Leaderboard</div></div>
+              <div class="forge-col"><i class="hot">Doing</i><div class="fc hot">Mobile spawn</div></div>
+              <div class="forge-col"><i>Done</i><div class="fc done">Museum</div><div class="fc done">Rarities</div></div>
             </div>
+            <div class="forge-stats"><div><b>D1</b>retention</div><div><b>D7</b>retention</div><div><b>R$</b>revenue</div></div>
+            <div class="forge-git">● Synced · iPhone, desktop, laptop</div>
           </div>
         </div>
-        <div class="info">
-          <span class="kind">Application · outil de création · en cours</span>
+        <div class="body">
+          <span class="kind wip"><i></i> Production tool · in progress</span>
           <h3>Forgeron 🔨</h3>
-          <p>L'atelier qui réunit tout mon travail de création Roblox : mes jeux, mes assets, mes tâches et mes idées. Les mêmes données sur mon PC fixe, mon portable et mon téléphone.</p>
+          <p>My own game-production hub: every game, asset, task and idea in one place, synced across all my devices. Basically a mini studio pipeline for one person.</p>
           <ul>
-            <li>Appli web installable sur l'iPhone (PWA), interface façon Liquid Glass</li>
-            <li>Base de données temps réel partagée entre tous mes appareils, sécurisée ligne par ligne</li>
-            <li>Fonctionne hors ligne : les modifications partent au retour du réseau</li>
-            <li>Idées dictées à la voix, puis transformées en tâches</li>
-            <li>Stats de mes jeux (joueurs, rétention J1/J7/J30, Robux) via l'API Open Cloud de Roblox, avec alertes</li>
-            <li>Rapport hebdomadaire par Claude Code, branché sur Roblox Studio : santé du jeu, problèmes et actions concrètes</li>
-            <li>Pipeline Blender → Roblox : un bouton dans Blender vérifie et exporte le modèle, Claude Code le publie via Studio et le range dans le registre et le code du jeu</li>
+            <li>Live game stats (players, D1/D7/D30 retention, Robux) via Roblox Open Cloud, with alerts</li>
+            <li>Weekly AI report plugged into Roblox Studio: game health, issues, next actions</li>
+            <li>One-click Blender → Roblox pipeline: check, export, publish, register the asset</li>
+            <li>Voice-dictated ideas turned into tasks · installable on iPhone · works offline</li>
           </ul>
-          <div class="tags"><span>Svelte 5</span><span>TypeScript</span><span>Supabase</span><span>PWA</span><span>Cloudflare Workers</span><span>Roblox Open Cloud</span><span>Claude Code</span><span>Vite</span></div>
-          <div class="cta">
-            <span class="btn" aria-disabled="true">Code privé · démo sur demande</span>
-          </div>
+          <div class="tags"><span>Production</span><span>Svelte</span><span>Supabase</span><span>Roblox Open Cloud</span><span>Claude Code</span></div>
+          <div class="cta"><span class="btn" aria-disabled="true">Private · demo on request</span></div>
         </div>
       </article>
 
-      <!--
-        POUR AJOUTER UN PROJET : copie un bloc <article class="project reveal"> ... </article> ci-dessus,
-        colle-le ici et change le texte, les tags, la vidéo et le lien.
-      -->
-
+      <!-- SwipeJob -->
+      <article class="card wide reveal">
+        <div class="media m-swipe">
+          <video src="videos/swipejob.mp4" autoplay muted loop playsinline preload="metadata" hidden></video>
+          <div class="poster phone" aria-hidden="true">
+            <div class="jc back"><b>Sales assistant</b>Lyon</div>
+            <div class="jc top"><b>Junior game designer</b>Remote · Full-time<div class="score">86% match</div><div>Core loops, economy design, live ops.</div></div>
+            <div class="actions"><span>✕</span><span>💜</span></div>
+          </div>
+        </div>
+        <div class="body">
+          <span class="kind"><i></i> Side project · web app with AI</span>
+          <h3>SwipeJob 💼</h3>
+          <p>Job hunting that feels like a dating app. Swipe right and the AI tailors the CV, writes the cover letter and sends it to the right contact. Same mindset as my games: make a boring task feel rewarding.</p>
+          <ul>
+            <li>Real job offers via the Adzuna and France Travail APIs</li>
+            <li>AI match score, with CVs and letters that never invent anything</li>
+            <li>Automatic emails with safeguards: undo delay, daily cap, follow-ups</li>
+          </ul>
+          <div class="tags"><span>Product design</span><span>Claude API</span><span>Python</span><span>SQLite</span></div>
+          <div class="cta"><a class="btn" href="https://github.com/Julioo28/SwipeJob" target="_blank" rel="noopener">View the code</a></div>
+        </div>
+      </article>
     </div>
   </section>
 
-  <!-- ===================== COMPÉTENCES ===================== -->
-  <section id="competences">
-    <span class="label">Compétences</span>
-    <h2>Ce que je sais faire</h2>
+  <!-- ===================== WORKFLOW ===================== -->
+  <section id="workflow">
+    <span class="label">How I work</span>
+    <h2>Designer in the driver's seat.<br>AI on the keyboard.</h2>
+    <p class="sub">I don't write code by hand, and I don't pretend to. What I bring is the game: the idea, the loop, the numbers, the feel. AI lets me turn that into a playable build in days instead of months.</p>
+    <div class="flow">
+      <div class="reveal"><span class="who me">Me</span><h3>Design</h3><p>Core loop, economy, rarities and progression on paper. What should the player feel in the first 30 seconds?</p></div>
+      <div class="reveal"><span class="who both">Me + AI</span><h3>Direct</h3><p>I break the design into clear features and direct AI tools (Claude Code) to build them in Roblox Studio and Blender.</p></div>
+      <div class="reveal"><span class="who me">Me</span><h3>Playtest</h3><p>I play every build, spot what's broken or boring, and push the fixes until it feels right.</p></div>
+      <div class="reveal"><span class="who both">Me + AI</span><h3>Ship &amp; measure</h3><p>Publish, then watch players and retention with my own dashboard, and plan the next update.</p></div>
+    </div>
+    <div class="honest reveal">
+      <div class="ico">💡</div>
+      <p><b>Full transparency:</b> I'm not a traditional programmer. My strength is game design, iteration speed and getting things shipped, and I know how to get the most out of AI tools to do it. I'm eager to learn the craft alongside an experienced team.</p>
+    </div>
+  </section>
+
+  <!-- ===================== SKILLS ===================== -->
+  <section id="skills">
+    <span class="label">Skills</span>
+    <h2>What I bring to a team</h2>
+    <p class="sub">A mix of game design, production and a business mindset from real jobs in sales and team management.</p>
     <div class="skills">
-      <div class="skill reveal">
-        <div class="ico">🐍</div>
-        <h3>Back-end & API</h3>
-        <p>Python, serveurs HTTP, SQLite, intégration d'API REST (OAuth2, SMTP), tâches planifiées.</p>
+      <div class="skill reveal"><div class="ico">🎮</div><h3>Game design</h3><p>Reward loops, rarities and drop odds, virtual economies, progression, "game feel" and retention thinking.</p></div>
+      <div class="skill reveal"><div class="ico">⚡</div><h3>AI-native prototyping</h3><p>Turning ideas into playable Roblox prototypes fast with AI tools, then iterating through playtests.</p></div>
+      <div class="skill reveal"><div class="ico">🧊</div><h3>3D &amp; asset pipelines</h3><p>Blender driven by Python scripts: voxel models generated in bulk, checked and exported to Roblox.</p></div>
+      <div class="skill reveal"><div class="ico">📊</div><h3>Production &amp; live ops</h3><p>Task boards, player stats and retention (D1/D7/D30), weekly health reports, planning the next update.</p></div>
+      <div class="skill reveal"><div class="ico">🤝</div><h3>People &amp; pitching</h3><p>Founded and run a 35-person football club, pitched sponsors, 2nd best salesperson in my store.</p></div>
+      <div class="skill reveal"><div class="ico">🛠️</div><h3>Tools</h3><p>Roblox Studio, Blender, Claude Code, GitHub, Roblox Open Cloud, Office.</p></div>
+    </div>
+  </section>
+
+  <!-- ===================== ABOUT ===================== -->
+  <section id="about">
+    <span class="label">About me</span>
+    <h2>19, French, and shipping games.</h2>
+    <div class="about">
+      <div class="text reveal">
+        <p>I've always been into games, and in October 2026 I started making my own on Roblox. Since then I've published two and built my own production tools around them.</p>
+        <p>Before games, I learned to <b>sell, manage and ship</b>: I founded a football club and led a team of about 35 people, sold high-tech products as one of the best salespeople in my store, and worked in insurance sales.</p>
+        <p>I'm looking for my first role in a game studio, where I can bring energy and design ideas, and learn from people who've shipped big games.</p>
+        <div class="roles">
+          <span class="hot">Game Designer</span><span class="hot">Roblox Producer</span><span>Game Design Intern</span><span>QA / Playtester</span><span>Roblox Educator</span>
+        </div>
       </div>
-      <div class="skill reveal">
-        <div class="ico">🤖</div>
-        <h3>IA générative</h3>
-        <p>Intégration de l'API Claude : génération de contenu, scoring, recherche web. Choix du modèle selon le coût.</p>
-      </div>
-      <div class="skill reveal">
-        <div class="ico">🎮</div>
-        <h3>Game design & engagement</h3>
-        <p>Boucles de récompense, raretés et probabilités, économie virtuelle, progression, « game feel ».</p>
-      </div>
-      <div class="skill reveal">
-        <div class="ico">🎨</div>
-        <h3>Front-end & UX mobile</h3>
-        <p>HTML, CSS, JavaScript, interfaces tactiles et animées, pensées d'abord pour le téléphone.</p>
-      </div>
-      <div class="skill reveal">
-        <div class="ico">🧊</div>
-        <h3>3D & automatisation</h3>
-        <p>Blender piloté en Python : génération en série de modèles voxel, export et envoi automatiques.</p>
-      </div>
-      <div class="skill reveal">
-        <div class="ico">🛠️</div>
-        <h3>Outils</h3>
-        <p>Git & GitHub, Roblox Studio, Luau, outils d'IA pour coder plus vite et plus proprement.</p>
-      </div>
+      <ul class="timeline reveal">
+        <li><span class="e">🧲</span><div><b>Roblox game creator · independent</b><span>Oct 2026 – now · 2 published games</span></div></li>
+        <li><span class="e">⚽</span><div><b>Founder &amp; president · FJ Champhol football club</b><span>May 2025 – now · ~35 people, sponsors, budget</span></div></li>
+        <li><span class="e">🛒</span><div><b>Sales associate · Boulanger (electronics retail)</b><span>Mar – May 2026 · 2nd best seller per hour</span></div></li>
+        <li><span class="e">🛡️</span><div><b>Sales apprentice · MMA Insurance</b><span>Sep 2025 – Feb 2026 · recommendation letter</span></div></li>
+        <li><span class="e">🌍</span><div><b>Languages</b><span>French (native) · English (C1) · Spanish (B1)</span></div></li>
+      </ul>
     </div>
   </section>
 
@@ -402,25 +503,26 @@ footer { color: var(--muted); font-size: .85rem; text-align: center; padding: 40
   <section id="contact">
     <div class="contact reveal">
       <span class="label">Contact</span>
-      <h2>On en parle ?</h2>
-      <p>Un projet, une idée, une opportunité ? Je réponds vite.</p>
+      <h2>Let's make something<br>players love.</h2>
+      <p>Hiring for a Roblox or game design role? I'm available immediately and happy to relocate.</p>
       <div class="cta">
-        <a class="btn primary" href="mailto:morellojules@icloud.com">✉️ M'écrire</a>
-        <a class="btn" href="https://github.com/Julioo28" target="_blank" rel="noopener">GitHub</a>
+        <a class="btn primary" href="mailto:morellojules@icloud.com">✉️ Email me</a>
         <a class="btn" href="https://www.linkedin.com/in/jules-morello" target="_blank" rel="noopener">LinkedIn</a>
+        <a class="btn" href="https://github.com/Julioo28" target="_blank" rel="noopener">GitHub</a>
       </div>
+      <div class="meta">Based in Toulouse, France · open to the Netherlands, Switzerland, France &amp; remote</div>
     </div>
   </section>
 
 </main>
 
-<footer>© <span id="year"></span> Jules · Fait main, hébergé gratuitement sur GitHub Pages</footer>
+<footer>© <span id="year"></span> Jules Morello · Designed by me, built with AI, hosted on GitHub Pages</footer>
 
 <script>
   document.getElementById("year").textContent = new Date().getFullYear();
 
-  // Vidéos : si le fichier existe, on l'affiche à la place de l'image ; sinon on garde l'image.
-  document.querySelectorAll(".media video").forEach(v => {
+  // If a video file exists, show it instead of the poster image or mockup.
+  document.querySelectorAll("video").forEach(v => {
     v.addEventListener("loadeddata", () => {
       v.hidden = false;
       const poster = v.parentElement.querySelector(".poster");
@@ -429,7 +531,7 @@ footer { color: var(--muted); font-size: .85rem; text-align: center; padding: 40
     v.addEventListener("error", () => v.remove());
   });
 
-  // Apparition douce des blocs au défilement
+  // Fade blocks in on scroll
   const io = new IntersectionObserver(entries => {
     entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } });
   }, { threshold: .12 });

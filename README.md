@@ -1,5 +1,5 @@
-# Portfolio de Jules
+# Jules Morello · Portfolio
 
-En ligne : https://julioo28.github.io
+Live: https://julioo28.github.io
 
-Pour ajouter une vidéo : dépose `throw-a-magnet.mp4` ou `swipejob.mp4` (moins de 20 Mo) dans `videos/`.
+To add a gameplay video, drop `throw-a-magnet.mp4`, `supermarket-tycoon.mp4`, `forgeron.mp4` or `swipejob.mp4` (under 20 MB) into `videos/`. It replaces the image automatically.
