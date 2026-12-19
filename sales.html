@@ -322,7 +322,10 @@ main{isolation:isolate}
 @media(max-width:560px){.demo .play{width:56px;height:56px;font-size:1.3rem;margin-bottom:10px}.demo .ph b{font-size:1.1rem}.demo .ph span{font-size:.82rem}}
 .chapters{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:16px}
 @media(max-width:760px){.chapters{grid-template-columns:repeat(2,1fr)}}
-.chapters div{border:1px solid rgba(255,255,255,.07);background:rgba(20,23,32,.55);border-radius:14px;padding:12px 14px;font-size:.86rem;color:var(--muted)}
+.demo video{position:absolute;inset:0;width:100%;height:100%;background:#0B1023;display:block}
+.chapters button{font:inherit;text-align:left;cursor:pointer;border:1px solid rgba(255,255,255,.07);background:rgba(20,23,32,.55);border-radius:14px;padding:12px 14px;font-size:.86rem;color:var(--muted);transition:border-color .2s,background .2s}
+.chapters button:hover,.chapters button:focus-visible{border-color:rgba(255,255,255,.25);background:rgba(30,34,48,.75)}
+.chapters button.on{border-color:rgba(255,77,94,.6);color:var(--text)}
 .chapters b{display:block;color:var(--text);font-family:var(--display)}
 .why{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
 @media(max-width:900px){.why{grid-template-columns:1fr}}
@@ -418,15 +421,16 @@ main{isolation:isolate}
   <span class="label">Demo</span>
   <h2>See how I work, in 2 minutes.</h2>
   <p class="sub">A quick walkthrough of the tools I built and the way I use AI to prospect.</p>
-  <!-- VIDEO: paste the Loom "embed" link between the quotes, e.g. https://www.loom.com/embed/xxxxxxxx -->
   <div class="demo" id="demo-box" data-video="">
-    <div class="ph"><div><div class="play">▶</div><b>Demo video coming very soon</b><span>Meanwhile, happy to show everything live on a call.</span></div></div>
+    <video id="demo-video" controls playsinline preload="metadata" poster="images/jules-morello-sdr-poster.jpg">
+      <source src="videos/jules-morello-sdr.mp4" type="video/mp4">
+    </video>
   </div>
   <div class="chapters">
-    <div><b>00:00</b>Who I am</div>
-    <div><b>00:20</b>Sideko, my outbound engine</div>
-    <div><b>01:00</b>My CRM + Claude</div>
-    <div><b>01:45</b>How I'd prospect for you</div>
+    <button type="button" data-at="0"><b>00:00</b>Who I am</button>
+    <button type="button" data-at="20"><b>00:20</b>Sideko, my outbound engine</button>
+    <button type="button" data-at="60"><b>01:00</b>My CRM + Claude</button>
+    <button type="button" data-at="105"><b>01:45</b>How I'd prospect for you</button>
   </div>
 </div></section>
 
@@ -587,6 +591,9 @@ main{isolation:isolate}
 (function(){
 var b=document.getElementById('demo-box'),u=(b.getAttribute('data-video')||'').trim();
 if(u){b.innerHTML='<iframe src="'+u+'" title="Demo video" allowfullscreen allow="autoplay; fullscreen"></iframe>';}
+var v=document.getElementById('demo-video'),cb=document.querySelectorAll('.chapters button[data-at]');
+if(v){cb.forEach(function(x){x.addEventListener('click',function(){v.currentTime=+x.getAttribute('data-at');v.play();});});
+v.addEventListener('timeupdate',function(){var on=null;cb.forEach(function(x){if(v.currentTime>=+x.getAttribute('data-at'))on=x;});cb.forEach(function(x){x.classList.toggle('on',x===on&&!v.paused);});});}
 var pr=document.getElementById('progress');
 addEventListener('scroll',function(){var h=document.documentElement;pr.style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%';},{passive:true});
 var rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
