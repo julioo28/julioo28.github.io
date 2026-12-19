@@ -326,6 +326,9 @@ main{isolation:isolate}
 .chapters button{font:inherit;text-align:left;cursor:pointer;border:1px solid rgba(255,255,255,.07);background:rgba(20,23,32,.55);border-radius:14px;padding:12px 14px;font-size:.86rem;color:var(--muted);transition:border-color .2s,background .2s}
 .chapters button:hover,.chapters button:focus-visible{border-color:rgba(255,255,255,.25);background:rgba(30,34,48,.75)}
 .chapters button.on{border-color:rgba(255,77,94,.6);color:var(--text)}
+.demo .sound{position:absolute;top:16px;right:16px;z-index:2;font:inherit;font-weight:600;font-size:.9rem;color:#fff;cursor:pointer;border:1px solid rgba(255,255,255,.25);background:rgba(11,16,35,.7);backdrop-filter:blur(8px);border-radius:999px;padding:9px 16px}
+.demo .sound:hover{background:rgba(255,77,94,.85)}
+.demo .sound[hidden]{display:none}
 .chapters b{display:block;color:var(--text);font-family:var(--display)}
 .why{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
 @media(max-width:900px){.why{grid-template-columns:1fr}}
@@ -422,9 +425,10 @@ main{isolation:isolate}
   <h2>See how I work, in 2 minutes.</h2>
   <p class="sub">A quick walkthrough of the tools I built and the way I use AI to prospect.</p>
   <div class="demo" id="demo-box" data-video="">
-    <video id="demo-video" controls playsinline preload="metadata" poster="images/jules-morello-sdr-poster.jpg">
+    <video id="demo-video" controls muted playsinline preload="metadata" poster="images/jules-morello-sdr-poster.jpg">
       <source src="videos/jules-morello-sdr.mp4" type="video/mp4">
     </video>
+    <button type="button" class="sound" id="demo-sound" hidden>🔊 Tap for sound</button>
   </div>
   <div class="chapters">
     <button type="button" data-at="0"><b>00:00</b>Who I am</button>
@@ -592,7 +596,23 @@ main{isolation:isolate}
 var b=document.getElementById('demo-box'),u=(b.getAttribute('data-video')||'').trim();
 if(u){b.innerHTML='<iframe src="'+u+'" title="Demo video" allowfullscreen allow="autoplay; fullscreen"></iframe>';}
 var v=document.getElementById('demo-video'),cb=document.querySelectorAll('.chapters button[data-at]');
-if(v){cb.forEach(function(x){x.addEventListener('click',function(){v.currentTime=+x.getAttribute('data-at');v.play();});});
+if(v){
+// Lancement automatique quand la vidéo arrive à l'écran (sans le son : les navigateurs l'imposent), pause quand on s'en éloigne.
+var snd=document.getElementById('demo-sound'),parMoi=false,stopVoulu=false;
+function sonOn(){v.muted=false;snd.hidden=true;}
+v.muted=true;
+snd.addEventListener('click',function(){sonOn();v.play();});
+v.addEventListener('volumechange',function(){snd.hidden=!v.muted||v.paused&&v.currentTime===0;});
+v.addEventListener('play',function(){if(v.muted)snd.hidden=false;});
+v.addEventListener('pause',function(){if(parMoi)parMoi=false;else if(!v.ended)stopVoulu=true;});
+v.addEventListener('ended',function(){stopVoulu=true;});
+if('IntersectionObserver' in window){
+  new IntersectionObserver(function(es){es.forEach(function(e){
+    if(e.isIntersecting&&e.intersectionRatio>=.5){if(!stopVoulu&&v.paused){var p=v.play();if(p&&p.catch)p.catch(function(){});}}
+    else if(!v.paused){parMoi=true;v.pause();}
+  });},{threshold:[0,.5]}).observe(v);
+}
+cb.forEach(function(x){x.addEventListener('click',function(){stopVoulu=false;sonOn();v.currentTime=+x.getAttribute('data-at');v.play();});});
 v.addEventListener('timeupdate',function(){var on=null;cb.forEach(function(x){if(v.currentTime>=+x.getAttribute('data-at'))on=x;});cb.forEach(function(x){x.classList.toggle('on',x===on&&!v.paused);});});}
 var pr=document.getElementById('progress');
 addEventListener('scroll',function(){var h=document.documentElement;pr.style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%';},{passive:true});
